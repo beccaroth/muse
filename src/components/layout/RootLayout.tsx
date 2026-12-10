@@ -1,6 +1,7 @@
 import { Outlet } from '@tanstack/react-router';
 import { Toaster } from '@/components/ui/sonner';
 import { Header } from '@/components/layout/Header';
+import { DemoBanner } from '@/components/layout/DemoBanner';
 import { GlobalForms } from '@/components/layout/GlobalForms';
 import { useTheme } from '@/hooks/useTheme';
 import { useAuth } from '@/stores/authStore';
@@ -29,6 +30,7 @@ export function AppShell() {
 export function AuthenticatedLayout() {
   return (
     <>
+      <DemoBanner />
       <Header />
       <Outlet />
       {/* Mounted at the layout so "Add new" works on every authenticated route,

@@ -53,6 +53,11 @@ TanStack Router with auth guards via `beforeLoad()`. Routes are declared with
 - `/` — Dashboard (projects + seeds sections)
 - `/project/$projectId` — Project detail page with notes editor
 - `/tasks` — Tasks across all projects
+- `/demo` — not a route: `src/lib/db.ts` checks for it at load, rewrites the URL to `/`,
+  and swaps `db` for an in-memory client (`src/lib/demo/`) with sample data in
+  sessionStorage. Nothing reaches Neon. That client implements only the query-builder
+  calls the hooks use (`select/insert/update/delete`, `eq`, `order`, `single`), so a hook
+  that adds a new call (e.g. `.in()`) must add it there too.
 
 Auth context is passed to the router via `RouterProvider`. Unauthenticated access
 redirects to `/login?redirect=<original-url>`; the redirect target is validated as a
