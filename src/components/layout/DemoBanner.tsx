@@ -8,14 +8,13 @@ export function DemoBanner() {
   return (
     <div className="bg-primary text-primary-foreground text-sm">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-2 text-center">
-        <span>
-          You're exploring a demo with sample data. Changes stay in this tab and disappear
-          when you close it.
+        <span className='font-mono'>
+          This is a demo with sample data. No changes will be saved. So go nuts!
         </span>
         <button
           type="button"
           onClick={exitDemo}
-          className="font-medium underline underline-offset-4 hover:no-underline"
+          className="font- font-medium underline underline-offset-4 hover:no-underline"
         >
           Exit demo
         </button>
